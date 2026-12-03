@@ -4,6 +4,9 @@ export const useCartStore = defineStore("cartStore", () => {
   const cartItems = ref([]);
   const cartLength = computed(() => cartItems.value.length);
   const addToCart = (p, q) => {
+    if (q == 0) {
+      return;
+    }
     const itemIdx = cartItems.value.findIndex((i) => i.name === p.name);
     if (itemIdx == -1) {
       //Si no existeix l'item al carrito crearlo
